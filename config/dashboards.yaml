@@ -2,7 +2,7 @@ dashboards:
 - id: dash_main
   name: Overview Dashboard
   refresh_mode: on_change
-  theme: radiant
+  theme: obsidian
   layout_preset: bento
   global_filter: ''
   created_at: '2026-12-02T09:11:36'
