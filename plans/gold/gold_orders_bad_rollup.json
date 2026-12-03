@@ -1,0 +1,26 @@
+{
+  "name": "gold_orders_bad_rollup",
+  "source_table": "dirty_orders_raw",
+  "gold_table_name": "gold_orders_bad_rollup",
+  "primary_key": "order_id",
+  "transformations": [
+    {
+      "operation": "LEFT_JOIN",
+      "right_table": "customer_profiles"
+    },
+    {
+      "operation": "GROUP_BY",
+      "group_by": [
+        "order_id",
+        "region"
+      ],
+      "aggregations": [
+        {
+          "column": "price",
+          "func": "SUM",
+          "alias": "total_revenue"
+        }
+      ]
+    }
+  ]
+}

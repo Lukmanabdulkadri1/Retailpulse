@@ -1,0 +1,36 @@
+database:
+  path: c:\Users\Deizo Aftt MAC\Desktop\PortFolioProjects\ETL_CLI\RetailPulse\data\etl_db\etl.db
+  type: sqlite
+logging:
+  level: INFO
+notifications:
+  enabled: false
+pipeline:
+  bronze:
+    enabled: true
+    raw_file_path: data/raw
+    save_raw_file: true
+  silver:
+    enabled: true
+    output:
+      enabled: true
+      format: csv
+      path: data/silver
+    tables: {}
+  gold:
+    enabled: true
+    output:
+      enabled: true
+      format: csv
+      path: data/gold
+    tables: {}
+project_root: C:\Users\Deizo Aftt MAC\Desktop\PortFolioProjects\ETL_CLI\RetailPulse
+source:
+  tables:
+    retail_details:
+      type: sqlite
+      table_name: retail_details
+      watch: false
+      watch_mode: replace
+      source_table: daily_store_metrics
+      path: C:/Users/Deizo Aftt MAC/Desktop/PortFolioProjects/ETL_CLI/RetailPulse/source_retail.db
